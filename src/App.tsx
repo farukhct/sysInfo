@@ -30,6 +30,7 @@ import type {
   YouTubeChannelSub,
   YouTubeVideo,
 } from './types/dashboard';
+import { apiUrl } from './utils/api';
 import { exportExcelReport } from './utils/exportReports';
 import { formatTemp } from './utils/format';
 import { loadNotes, loadPreferences, saveNotes, savePreferences } from './utils/preferences';
@@ -97,7 +98,7 @@ export default function App() {
 
   const fetchSystem = useCallback(async () => {
     try {
-      const res = await fetch('/api/system');
+      const res = await fetch(apiUrl('/api/system'));
       if (!res.ok) return;
       const data = (await res.json()) as SystemMetrics;
       setSystem(data);
@@ -116,7 +117,7 @@ export default function App() {
   const fetchWeather = useCallback(async (cityName: string) => {
     setWeatherLoading(true);
     try {
-      const res = await fetch(`/api/weather?city=${encodeURIComponent(cityName)}`);
+      const res = await fetch(apiUrl(`/api/weather?city=${encodeURIComponent(cityName)}`));
       if (!res.ok) return;
       setWeather((await res.json()) as WeatherPayload);
     } catch {
@@ -128,7 +129,7 @@ export default function App() {
 
   const fetchMarket = useCallback(async (force = false) => {
     try {
-      const res = await fetch(`/api/market${force ? '?refresh=1' : ''}`);
+      const res = await fetch(apiUrl(`/api/market${force ? '?refresh=1' : ''}`));
       if (!res.ok) return;
       setMarket((await res.json()) as MarketPayload);
     } catch {
@@ -138,7 +139,7 @@ export default function App() {
 
   const fetchNews = useCallback(async () => {
     try {
-      const res = await fetch('/api/news');
+      const res = await fetch(apiUrl('/api/news'));
       if (!res.ok) return;
       setNews((await res.json()) as NewsPayload);
     } catch {
@@ -148,7 +149,7 @@ export default function App() {
 
   const fetchRates = useCallback(async () => {
     try {
-      const res = await fetch('/api/rates');
+      const res = await fetch(apiUrl('/api/rates'));
       if (!res.ok) return;
       setRates((await res.json()) as RatesPayload);
     } catch {
@@ -162,7 +163,7 @@ export default function App() {
       const params = new URLSearchParams();
       if (ids) params.set('channels', ids);
       if (searchQuery) params.set('q', searchQuery);
-      const res = await fetch(`/api/youtube?${params.toString()}`);
+      const res = await fetch(apiUrl(`/api/youtube?${params.toString()}`));
       if (!res.ok) return;
       const data = await res.json();
       setYtVideos(Array.isArray(data.videos) ? data.videos : []);
@@ -174,7 +175,7 @@ export default function App() {
 
   // Initial load
   useEffect(() => {
-    fetch('/api/health')
+    fetch(apiUrl('/api/health'))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) setHealth(d as AppHealth);

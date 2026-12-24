@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Uncomment and replace YOUR-BACKEND-URL to proxy /api/* to your Node.js server
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://YOUR-BACKEND-URL.onrender.com/api/:splat"
+#   status = 200
+#   force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

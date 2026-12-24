@@ -526,6 +526,37 @@ async function startServer() {
     next();
   });
 
+  // Strict allowlist CORS for split frontend/backend hosting (Netlify, Vercel, Cloudflare, Firebase, Namecheap)
+  const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter((o) => {
+      try {
+        const u = new URL(o);
+        return u.protocol === 'https:' || u.protocol === 'http:';
+      } catch {
+        return false;
+      }
+    });
+
+  if (allowedOrigins.length > 0) {
+    const allowedSet = new Set(allowedOrigins);
+    app.use('/api', (req, res, next) => {
+      const origin = req.headers.origin;
+      if (origin && allowedSet.has(origin.replace(/\/+$/, ''))) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      }
+      if (req.method === 'OPTIONS') {
+        res.status(204).end();
+        return;
+      }
+      next();
+    });
+  }
+
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       version: APP_VERSION,
@@ -880,9 +911,20 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SysInfo Command server running at http://localhost:${PORT}`);
+  const host = process.env.HOST || '0.0.0.0';
+  const server = app.listen(PORT, host, () => {
+    console.log(`SysInfo Command server running at http://${host}:${PORT}`);
   });
+
+  // Graceful shutdown for Docker, Cloud Run, PM2, Railway, Render, and Fly.io
+  const shutdown = () => {
+    server.close(() => {
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 5000).unref();
+  };
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
 }
 
 startServer();
