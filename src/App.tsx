@@ -61,7 +61,7 @@ const NAV_ITEMS: { id: NavSection; label: string; icon: typeof LayoutGrid }[] = 
   { id: 'news', label: 'Headlines', icon: Newspaper },
   { id: 'weather', label: 'Weather', icon: CloudSun },
   { id: 'system', label: 'System Info', icon: Cpu },
-  { id: 'youtube', label: 'Trading Videos', icon: PlaySquare },
+  { id: 'youtube', label: 'Trending Videos', icon: PlaySquare },
   { id: 'notes', label: 'Quick Notes', icon: StickyNote },
   { id: 'settings', label: 'Customize', icon: SlidersHorizontal },
 ];

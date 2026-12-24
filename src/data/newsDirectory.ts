@@ -3,6 +3,10 @@ export type DirectoryGroupId =
   | 'bd-bengali'
   | 'legal'
   | 'global-pr'
+  | 'global-print'
+  | 'global-tv'
+  | 'global-radio'
+  | 'global-digital'
   | 'bd-print'
   | 'bd-tv'
   | 'bd-radio'
@@ -11,7 +15,8 @@ export type DirectoryGroupId =
 export interface MediaOutlet {
   name: string;
   medium: string;
-  lang: 'en' | 'bn' | 'both';
+  lang: 'en' | 'bn' | 'both' | 'intl';
+  langLabel?: string;
   summary: string;
   url: string;
   rssName?: string;
@@ -438,6 +443,250 @@ export const MEDIA_DIRECTORY_GROUPS: DirectoryGroup[] = [
       { name: 'Jugantor E-Paper', medium: 'E-Paper Edition', lang: 'bn', url: 'https://epaper.jugantor.com/', summary: 'Digital e-paper edition of Jugantor.' },
       { name: 'Samakal E-Paper', medium: 'E-Paper Edition', lang: 'bn', url: 'https://epaper.samakal.com/', summary: 'Digital e-paper edition of Samakal.' },
       { name: 'Kaler Kantho E-Paper', medium: 'E-Paper Edition', lang: 'bn', url: 'https://www.ekalerkantho.com/', summary: 'Digital e-paper edition of Kaler Kantho.' },
+    ],
+  },
+  {
+    id: 'global-print',
+    title: 'Global Print Media (Major Newspapers)',
+    shortTitle: 'Global Print',
+    description:
+      'High-circulation national and international newspapers operating across hybrid print and digital formats.',
+    outlets: [
+      {
+        name: 'Yomiuri Shimbun',
+        medium: 'Print & Digital · Japan',
+        lang: 'intl',
+        langLabel: 'Japanese & English',
+        rssName: 'Yomiuri Shimbun',
+        url: 'https://japannews.yomiuri.co.jp/',
+        summary: "One of the world's highest-circulation daily newspapers by audited print sales.",
+      },
+      {
+        name: 'Asahi Shimbun',
+        medium: 'Print & Digital · Japan',
+        lang: 'intl',
+        langLabel: 'Japanese & English',
+        url: 'https://www.asahi.com/ajw/',
+        summary: 'A major national Japanese broadsheet with an international English digital edition.',
+      },
+      {
+        name: 'Dainik Bhaskar',
+        medium: 'Print & Digital · India',
+        lang: 'intl',
+        langLabel: 'Hindi',
+        url: 'https://www.bhaskar.com/',
+        summary: 'A leading Hindi-language daily newspaper.',
+      },
+      {
+        name: "People's Daily",
+        medium: 'Print & Digital · China',
+        lang: 'intl',
+        langLabel: 'Chinese & English',
+        url: 'https://en.people.cn/',
+        summary: 'Flagship state-affiliated newspaper with wide domestic and overseas distribution.',
+      },
+      {
+        name: 'Dainik Jagran',
+        medium: 'Print & Digital · India',
+        lang: 'intl',
+        langLabel: 'Hindi',
+        url: 'https://www.jagran.com/',
+        summary: 'High-circulation Hindi daily newspaper covering national and regional affairs.',
+      },
+      {
+        name: 'Ouest-France',
+        medium: 'Print & Digital · France',
+        lang: 'intl',
+        langLabel: 'French',
+        url: 'https://www.ouest-france.fr/',
+        summary: 'Major regional-to-national French daily including paid digital editions in circulation counts.',
+      },
+      {
+        name: 'Daily Mail',
+        medium: 'Print & Digital · UK',
+        lang: 'en',
+        rssName: 'Daily Mail',
+        url: 'https://www.dailymail.co.uk/',
+        summary: 'Long-running British tabloid newspaper with extensive global online readership.',
+      },
+      {
+        name: 'The Wall Street Journal',
+        medium: 'Print & Digital · US',
+        lang: 'en',
+        rssName: 'The Wall Street Journal',
+        url: 'https://www.wsj.com/',
+        summary: 'Business and financial daily with a large digital subscriber base alongside print.',
+      },
+      {
+        name: 'The New York Times',
+        medium: 'Print & Digital · US',
+        lang: 'en',
+        rssName: 'The New York Times',
+        url: 'https://www.nytimes.com/',
+        summary: 'Global newspaper whose digital-only subscriber base far exceeds its print circulation.',
+      },
+      {
+        name: 'The Guardian',
+        medium: 'Print & Digital · UK',
+        lang: 'en',
+        rssName: 'The Guardian (World)',
+        url: 'https://www.theguardian.com/international',
+        summary: 'International newspaper known for broad digital and print reach.',
+      },
+    ],
+  },
+  {
+    id: 'global-tv',
+    title: 'Global Electronic Media — Television & Broadcast Networks',
+    shortTitle: 'Global TV',
+    description:
+      'Major international public, cable, and broadcast television news networks with large digital reach.',
+    outlets: [
+      {
+        name: 'BBC News',
+        medium: 'TV, Radio & Digital · UK',
+        lang: 'en',
+        rssName: 'BBC News',
+        url: 'https://www.bbc.com/news',
+        summary: 'Public broadcaster operating international TV, radio, and digital services.',
+      },
+      {
+        name: 'Al Jazeera',
+        medium: 'TV & Digital · Qatar',
+        lang: 'intl',
+        langLabel: 'English & Arabic',
+        rssName: 'Al Jazeera English',
+        url: 'https://www.aljazeera.com/',
+        summary: 'International television network with English and Arabic channels.',
+      },
+      {
+        name: 'TRT World',
+        medium: 'TV & Digital · Turkey',
+        lang: 'en',
+        rssName: 'TRT World',
+        url: 'https://www.trtworld.com/',
+        summary: 'International broadcast news operation covering global politics and current affairs.',
+      },
+      {
+        name: 'TRT Haber',
+        medium: 'TV & Digital · Turkey',
+        lang: 'intl',
+        langLabel: 'Turkish',
+        url: 'https://www.trthaber.com/',
+        summary: 'Domestic Turkish public broadcast news network.',
+      },
+      {
+        name: 'i24NEWS',
+        medium: 'TV & Digital · Israel/France',
+        lang: 'intl',
+        langLabel: 'Multilingual',
+        url: 'https://www.i24news.tv/en',
+        summary: 'Multilingual international news channel.',
+      },
+      {
+        name: 'FOX News',
+        medium: 'Cable TV & Digital · US',
+        lang: 'en',
+        rssName: 'FOX News',
+        url: 'https://www.foxnews.com/',
+        summary: 'Major cable news broadcaster with a large web presence.',
+      },
+      {
+        name: 'NBC News',
+        medium: 'Broadcast TV & Digital · US',
+        lang: 'en',
+        rssName: 'NBC News',
+        url: 'https://www.nbcnews.com/',
+        summary: 'Major broadcast news network with massive online traffic.',
+      },
+      {
+        name: 'CBS News',
+        medium: 'Broadcast TV & Digital · US',
+        lang: 'en',
+        rssName: 'CBS News',
+        url: 'https://www.cbsnews.com/',
+        summary: 'Major broadcast and streaming news network.',
+      },
+      {
+        name: 'CNN',
+        medium: 'Cable TV & Digital · US',
+        lang: 'en',
+        rssName: 'CNN',
+        url: 'https://edition.cnn.com/',
+        summary: 'Global cable news network with round-the-clock digital coverage.',
+      },
+    ],
+  },
+  {
+    id: 'global-radio',
+    title: 'Global Radio & Audio Networks',
+    shortTitle: 'Global Radio',
+    description: 'Public radio and international audio journalism networks with digital syndication.',
+    outlets: [
+      {
+        name: 'BBC Radio & World Service',
+        medium: 'Radio, Audio & Web · UK',
+        lang: 'en',
+        rssName: 'BBC News',
+        url: 'https://www.bbc.co.uk/sounds',
+        summary: 'Global radio programming alongside TV and web.',
+      },
+      {
+        name: 'NPR',
+        medium: 'Public Radio & Digital · US',
+        lang: 'en',
+        rssName: 'NPR',
+        url: 'https://www.npr.org/',
+        summary: 'Public radio network with extensive digital syndication.',
+      },
+    ],
+  },
+  {
+    id: 'global-digital',
+    title: 'Global Digital & Wire Services',
+    shortTitle: 'Digital & Wires',
+    description:
+      'International wire agencies, multilingual digital newsrooms, and global business magazines.',
+    outlets: [
+      {
+        name: 'Reuters',
+        medium: 'Wire & Digital · UK',
+        lang: 'en',
+        url: 'https://www.reuters.com/',
+        summary: 'Global news agency and digital news outlet.',
+      },
+      {
+        name: 'Associated Press (AP)',
+        medium: 'Wire & Digital · US',
+        lang: 'en',
+        url: 'https://apnews.com/',
+        summary: 'International wire service powering print, broadcast, and online outlets.',
+      },
+      {
+        name: 'El País',
+        medium: 'Print & Digital · Spain',
+        lang: 'intl',
+        langLabel: 'Spanish & English',
+        rssName: 'El País',
+        url: 'https://english.elpais.com/',
+        summary: 'Major Spanish-language digital and print news brand with an English edition.',
+      },
+      {
+        name: 'Forbes',
+        medium: 'Print & Digital · US',
+        lang: 'en',
+        rssName: 'Forbes',
+        url: 'https://www.forbes.com/',
+        summary: 'Business and finance publication with heavy digital readership.',
+      },
+      {
+        name: 'Time Magazine',
+        medium: 'Print & Digital · US',
+        lang: 'en',
+        rssName: 'Time Magazine',
+        url: 'https://time.com/',
+        summary: 'Long-standing magazine brand operating across print and digital.',
+      },
     ],
   },
 ];

@@ -12,7 +12,7 @@ export const DEFAULT_WIDGETS: WidgetConfig[] = [
   { id: 'news', label: 'Leading Headlines', description: 'Bangladesh, International, and Tech RSS headlines', visible: true, colSpan: 2 },
   { id: 'movers', label: 'Top Gainers & Losers', description: 'Leading daily advancing and declining DSE issues', visible: true, colSpan: 1 },
   { id: 'rates', label: 'Global FX Rates', description: 'USD and BDT cross exchange rates', visible: true, colSpan: 1 },
-  { id: 'youtube', label: 'Trading Videos', description: 'Bangladesh trading search and subscribed YouTube feeds', visible: true, colSpan: 1 },
+  { id: 'youtube', label: 'Trending Videos', description: 'Live desks, watch screen, and categorized Bangladesh & global video feeds', visible: true, colSpan: 1 },
   { id: 'systemProfile', label: 'System Profile', description: 'Host, OS, CPU model, uptime, and runtime memory', visible: true, colSpan: 1 },
   { id: 'network', label: 'Network Interfaces', description: 'Active IPv4/IPv6 network adapters and MAC details', visible: true, colSpan: 1 },
   { id: 'notes', label: 'Quick Notes', description: 'Local trading memos and operational notes', visible: true, colSpan: 1 },
@@ -26,7 +26,12 @@ export const DEFAULT_PREFERENCES: DashboardPreferences = {
   watchlist: ['GP', 'SQURPHARMA', 'BRACBANK', 'BATBC', 'ROBI', 'RENATA'],
   widgets: DEFAULT_WIDGETS,
   youtubeChannels: [
-    { id: 'UCo8b_5V-0O9V0Q7T7w_kK3w', name: 'DSE & BD Market Search', topic: 'Share Market' },
+    { id: 'UCNye-wNBqNL5ZzHSJj3l8Bg', name: 'Al Jazeera English', topic: 'Global News' },
+    { id: 'UCknLrEdhRCp1aegoMqRaCZg', name: 'DW News', topic: 'Global News' },
+    { id: 'UCQfwfsi5VrQ8yKZ-UWmAEFg', name: 'France 24 English', topic: 'Global News' },
+    { id: 'UCBJycsmduvYEL83R_U4JriQ', name: 'MKBHD', topic: 'Tech & AI' },
+    { id: 'UCHnyfMqiRRG1u-2MsSQLbXA', name: 'Veritasium', topic: 'Learning' },
+    { id: 'UCsBjURrPoezykLs9EqgamOA', name: 'Fireship', topic: 'Tech & AI' },
   ],
   activePreset: 'overview',
 };
@@ -92,7 +97,12 @@ export function loadPreferences(): DashboardPreferences {
       refreshSeconds: typeof parsed.refreshSeconds === 'number' ? parsed.refreshSeconds : 15,
       watchlist: Array.isArray(parsed.watchlist) && parsed.watchlist.length > 0 ? parsed.watchlist : DEFAULT_PREFERENCES.watchlist,
       widgets: mergedWidgets,
-      youtubeChannels: Array.isArray(parsed.youtubeChannels) ? parsed.youtubeChannels : DEFAULT_PREFERENCES.youtubeChannels,
+      youtubeChannels:
+        Array.isArray(parsed.youtubeChannels) &&
+        parsed.youtubeChannels.length > 0 &&
+        !(parsed.youtubeChannels.length === 1 && parsed.youtubeChannels[0]?.id === 'UCo8b_5V-0O9V0Q7T7w_kK3w')
+          ? parsed.youtubeChannels
+          : DEFAULT_PREFERENCES.youtubeChannels,
       activePreset: parsed.activePreset || 'overview',
     };
   } catch {

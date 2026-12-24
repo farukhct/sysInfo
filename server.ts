@@ -175,11 +175,24 @@ const NEWS_FEEDS: FeedDefinition[] = [
   { name: 'The Guardian (Law)', url: 'https://www.theguardian.com/law/rss', category: 'legal', lang: 'en' },
   { name: 'Law360', url: 'https://www.law360.com/articles/rss', category: 'legal', lang: 'en' },
 
-  // 3. Global English-Language — General Current Affairs & PR Outreach
+  // 3. Global English-Language — General Current Affairs, Print, Broadcast, Radio & Digital
   { name: 'BBC News', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', category: 'international', lang: 'en' },
   { name: 'Al Jazeera English', url: 'https://www.aljazeera.com/xml/rss/all.xml', category: 'international', lang: 'en' },
   { name: 'The New York Times', url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', category: 'international', lang: 'en' },
   { name: 'Financial Times', url: 'https://www.ft.com/world?format=rss', category: 'international', lang: 'en' },
+  { name: 'The Guardian (World)', url: 'https://www.theguardian.com/world/rss', category: 'international', lang: 'en' },
+  { name: 'The Wall Street Journal', url: 'https://feeds.content.dowjones.io/public/rss/RSSWorldNews', category: 'international', lang: 'en' },
+  { name: 'Daily Mail', url: 'https://www.dailymail.co.uk/articles.rss', category: 'international', lang: 'en' },
+  { name: 'Yomiuri Shimbun', url: 'https://japannews.yomiuri.co.jp/feed/', category: 'international', lang: 'en' },
+  { name: 'TRT World', url: 'https://www.trtworld.com/rss/news.xml', category: 'international', lang: 'en' },
+  { name: 'FOX News', url: 'https://moxie.foxnews.com/google-publisher/world.xml', category: 'international', lang: 'en' },
+  { name: 'NBC News', url: 'https://feeds.nbcnews.com/nbcnews/public/world', category: 'international', lang: 'en' },
+  { name: 'CBS News', url: 'https://www.cbsnews.com/latest/rss/world', category: 'international', lang: 'en' },
+  { name: 'CNN', url: 'https://rss.cnn.com/rss/edition_world.rss', category: 'international', lang: 'en' },
+  { name: 'NPR', url: 'https://feeds.npr.org/1004/rss.xml', category: 'international', lang: 'en' },
+  { name: 'El País', url: 'https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada', category: 'international', lang: 'en' },
+  { name: 'Forbes', url: 'https://www.forbes.com/business/feed/', category: 'international', lang: 'en' },
+  { name: 'Time Magazine', url: 'https://time.com/feed/', category: 'international', lang: 'en' },
 
   // 4. Technology
   { name: 'TechCrunch', url: 'https://techcrunch.com/feed/', category: 'technology', lang: 'en' },

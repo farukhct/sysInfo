@@ -218,8 +218,8 @@ export function NewsView({
       .map((g) => ({
         ...g,
         outlets: g.outlets.filter((o) => {
-          if (dirLang === 'en' && o.lang === 'bn') return false;
-          if (dirLang === 'bn' && o.lang === 'en') return false;
+          if (dirLang === 'en' && (o.lang === 'bn' || (o.lang === 'intl' && !o.langLabel?.toLowerCase().includes('english')))) return false;
+          if (dirLang === 'bn' && o.lang !== 'bn' && o.lang !== 'both') return false;
           if (
             q &&
             !o.name.toLowerCase().includes(q) &&
@@ -543,7 +543,15 @@ export function NewsView({
                           <span>{outlet.medium}</span>
                           <span aria-hidden="true"> · </span>
                           <span>
-                            {outlet.lang === 'bn' ? 'Bengali' : outlet.lang === 'both' ? 'English & Bengali' : 'English'}
+                            {outlet.langLabel
+                              ? outlet.langLabel
+                              : outlet.lang === 'bn'
+                                ? 'Bengali'
+                                : outlet.lang === 'both'
+                                  ? 'English & Bengali'
+                                  : outlet.lang === 'intl'
+                                    ? 'International'
+                                    : 'English'}
                           </span>
                           {feedStatus?.ok && (
                             <>
