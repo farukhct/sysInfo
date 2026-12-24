@@ -1,0 +1,22 @@
+app:
+  title: "NEON//COMMAND"
+  refresh_seconds: 2
+weather:
+  provider: openweathermap
+  city: Dhaka
+  units: metric
+market:
+  watchlist: ["DSEX", "GP", "SQURPHARMA"]
+news:
+  refresh_minutes: 15
+  feeds:
+    - name: "The Daily Star"
+      url: "https://www.thedailystar.net/frontpage/rss.xml"
+    - name: "bdnews24"
+      url: "https://bdnews24.com/rss/"
+    - name: "BBC World"
+      url: "http://feeds.bbci.co.uk/news/world/rss.xml"
+    - name: "TechCrunch"
+      url: "https://techcrunch.com/feed/"
+    - name: "The Verge"
+      url: "https://www.theverge.com/rss/index.xml"
